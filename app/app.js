@@ -20,7 +20,7 @@
     childNameInput: $("childNameInput"), btnSaveName: $("btnSaveName"),
     statAttempts: $("statAttempts"), statCorrect: $("statCorrect"), statSkills: $("statSkills"),
     masteryList: $("masteryList"), btnReset: $("btnReset"), mascotBtn: $("mascotBtn"),
-    voiceInfo: $("voiceInfo"),
+    voiceInfo: $("voiceInfo"), themeBtn: $("themeBtn"),
   };
 
   var current = null; // {skill, idx, tries, done}
@@ -146,25 +146,29 @@
     els.listenBtn.textContent = "🔊 " + u.listen;
 
     els.langSwitch.innerHTML = "";
+    var sel = document.createElement("select");
+    sel.className = "lang-select";
+    sel.setAttribute("aria-label", u.pickLang || "Language");
     Object.keys(window.PACKS).forEach(function (code) {
-      var pk = window.PACKS[code];
-      var b = document.createElement("button");
-      b.className = "lang-chip";
-      b.textContent = pk.name;
-      b.setAttribute("aria-pressed", state.lang === code ? "true" : "false");
-      b.onclick = function () {
-        state.lang = code; save();
-        current = null;
-        renderChrome(); renderHome(); show("home");
-        speak(pk.ui.retell || pk.ui.subtitle);
-      };
-      els.langSwitch.appendChild(b);
+      var o = document.createElement("option");
+      o.value = code;
+      o.textContent = window.PACKS[code].name;
+      sel.appendChild(o);
     });
+    sel.value = state.lang;
+    sel.onchange = function () {
+      state.lang = sel.value; save();
+      current = null;
+      renderChrome(); renderHome(); show("home");
+      speak(pack().ui.subtitle);
+    };
+    els.langSwitch.appendChild(sel);
     document.querySelectorAll("[data-k]").forEach(function (el) {
       el.textContent = u[el.getAttribute("data-k")] || "";
     });
     els.childNameInput.value = state.childName || "";
     els.childNameInput.placeholder = u.childName + "…";
+    applyTheme();
     updateVoiceInfo();
   }
 
@@ -359,6 +363,14 @@
     els.statSkills.textContent = done + "/" + p.skills.length;
   }
 
+  /* ---------- Theme (dark mode; stored choice wins, else OS preference) ---------- */
+  function applyTheme() {
+    var dark = state.theme ? state.theme === "dark"
+      : !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    if (els.themeBtn) els.themeBtn.textContent = dark ? "☀️" : "🌙";
+  }
+
   /* ---------- Voice check (parent report: which accent is playing?) ---------- */
   function updateVoiceInfo() {
     if (!els.voiceInfo) return;
@@ -413,6 +425,10 @@
   els.btnBack.onclick = function () { current = null; renderHome(); show("home"); };
   els.btnBack2.onclick = function () { renderHome(); show("home"); };
   els.btnProgress.onclick = function () { renderProgress(); show("progress"); };
+  if (els.themeBtn) els.themeBtn.onclick = function () {
+    state.theme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    save(); applyTheme();
+  };
   els.btnSaveName.onclick = function () {
     state.childName = els.childNameInput.value.trim().slice(0, 24);
     save();
