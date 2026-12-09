@@ -47,11 +47,11 @@ without changing pedagogy.
 |---|---|---|
 | App shell | Vanilla HTML/CSS/JS PWA, no framework | 0 build, ~150 KB shell, runs on WebView of Android 8+ |
 | Native wrap | Capacitor → single APK | Sideloadable, no Play dependency, `file://` safe |
-| Storage | localStorage → IndexedDB (progress, packs) | Works offline, survives restarts, shared-device profiles |
-| Mastery | BKT per sub-skill + forgetting decay | 30 lines, explainable to teachers: P(known) per skill |
-| TTS | `speechSynthesis` first; Piper voice packs fallback | Zero download on most Androids; Piper = small fast offline voices |
+| Storage | localStorage now; IndexedDB planned | Works offline, survives restarts, shared-device profiles |
+| Mastery | BKT-lite per sub-skill | Explainable to teachers: P(known) per skill; rises on correct answers, decays on errors |
+| TTS | `speechSynthesis` with Indian-accent voice ranking (see AUDIT.md); Piper packs planned fallback | Zero download on most Androids |
 | STT | Vosk `small` models, opt-in per language | Offline read-aloud scoring; English/Hindi first |
-| Sync | Opportunistic JSON over HTTPS, resumable | Tutor never blocks on network; works for months offline |
+| Sync | Not yet built — planned opportunistic JSON over HTTPS | Tutor never blocks on network; works for months offline |
 | Distribution | APK + SD packs + school hotspot (see DEPLOYMENT.md) | Reaches no-data homes |
 
 ## Data model (per child, on-device only by default)

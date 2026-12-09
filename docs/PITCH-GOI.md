@@ -61,8 +61,8 @@ Tamil, Bengali, Telugu, Marathi, Gujarati, Kannada); 22-language roadmap in
 `ROADMAP.md`.
 
 **Form factor:** a <0.3 MB installable PWA wrapped as a ~5 MB sideloadable
-APK. Airplane-mode proof. Text-to-speech from device voices (Piper offline
-voices as fallback), large tap targets, TalkBack-friendly, reduced-motion
+APK. Airplane-mode proof. Text-to-speech from device voices with Indian-accent
+ranking (Piper offline packs planned as fallback), large tap targets, TalkBack-friendly, reduced-motion
 safe, per-child profiles on shared devices, parent report in the parent's
 language ("can count to 20; confuses similar-looking aksharas").
 
@@ -124,7 +124,7 @@ schools seeded, not with children served** — the opposite of cloud-tutor econo
 
 | Risk | Mitigation |
 |---|---|
-| Device TTS quality varies by language/phone | Piper offline voice packs as fallback; per-language voice QA in pack checklist; parent-read mode when no voice exists |
+| Device TTS quality varies by language/phone | Indian-accent voice ranking + on-screen voice check (see AUDIT.md); Piper offline voice packs planned as fallback; per-language voice QA in pack checklist; parent-read mode when no voice exists |
 | Content errors in 22 languages | Native-speaker teacher review gate per pack (no publish without it); versioned packs with rollback |
 | Screen-time concerns for young children | Short sessions, tap+listen design, parent report visibility, activity prompts that send children to physical objects (NCERT craft/measurement tasks) |
 | Teacher adoption | 2-hour DIKSHA module, classroom hotspot dashboard, SCERT co-branding of packs |

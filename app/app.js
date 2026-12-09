@@ -79,7 +79,7 @@
     } catch (e) {}
   }
   if ("speechSynthesis" in window) {
-    var warm = function () { window.speechSynthesis.getVoices(); voiceReady = true; };
+    var warm = function () { window.speechSynthesis.getVoices(); voiceReady = true; try { updateVoiceInfo(); } catch (e) {} };
     warm(); window.speechSynthesis.onvoiceschanged = warm;
   }
 
@@ -310,6 +310,7 @@
 
   /* ---------- Progress / parent report ---------- */
   function renderProgress() {
+    updateVoiceInfo();
     var p = pack(), u = ui();
     els.statAttempts.textContent = state.totals.att;
     els.statCorrect.textContent = state.totals.ok;

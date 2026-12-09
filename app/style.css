@@ -8,6 +8,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
   background:var(--bg);color:var(--ink);line-height:1.45}
 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .topbar{position:sticky;top:0;z-index:10;background:var(--violet);color:#fff;
   padding:10px 14px calc(10px + env(safe-area-inset-top)) ;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}

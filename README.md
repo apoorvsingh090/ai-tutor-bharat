@@ -33,6 +33,7 @@ A working prototype + deployment blueprint, not a demo landing page:
   indicative costs, NIPUN Bharat / Samagra Shiksha / DIKSHA alignment, DPDP privacy.
 - **`docs/pitch-deck.html`** — 10-minute presenter deck (open in a browser, arrow keys);
   print to PDF for circulation.
+- **`docs/AUDIT.md`** — full audit: voice/TTS deep-dive, security, offline, accessibility.
 
 ## Quick start (no build step)
 
@@ -76,6 +77,7 @@ phonics — packs are per-script, not transliterations. See `docs/CURRICULUM.md`
 
 ## Status
 
-Prototype v0.1 — literacy / numeracy / critical-thinking packs for ages 3–8,
-mastery tracking on-device, TTS via device voices. Next: ASER-style oral
-assessment mode, STT (Vosk small) for speaking practice, Capacitor APK.
+Prototype v0.2 — NCERT Classes 1–5 maths (authored + procedural depth generators),
+literacy & critical-thinking packs in 8 languages, mastery tracking on-device,
+Indian-accent-aware TTS via device voices. Audited in `docs/AUDIT.md`.
+Next: ASER-style oral assessment mode, STT (Vosk small) for speaking practice, Capacitor APK.
