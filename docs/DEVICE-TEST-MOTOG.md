@@ -67,6 +67,17 @@ Urdu (RTL/Nastaliq) added after the first pass; re-verified on-device:
 - Lesson: حروف پہچانو opens, big ب visual, options ب/ت/ث tap targets correct
 - Fixes from screenshots: RTL back-arrow direction (→) and bidi-safe age ranges (LRM marks)
 
+## Tier-4 spot-check (same device, 9 Dec 2026)
+Santali (Ol Chiki) + Kashmiri (Perso-Arabic RTL) added after the first pass;
+re-verified on-device:
+- All 23 language chips render incl. ᱥᱟᱱᱛᱟᱲᱤ and کٲشُر; no tofu boxes in Ol Chiki
+- Santali: `lang=sat`, title ᱮ ᱟᱭ ᱜᱩᱨᱩ, 25 skills; Parent Report voice line
+  **Santali India** selected; lesson visual ᱠ renders correctly
+- Kashmiri: `dir=rtl`, `lang=ks`, 25 skills; voice line **Kashmiri India**
+  selected; lesson (حَرف پَہٲچنو, visual ک, options ک/کھ) mirrors correctly
+- Low-resource wording remains **draft** pending native-speaker/SCERT review
+  (rendering/voice/routing are verified; text accuracy is not)
+
 ## Pilot-readiness update
 Android-Go-class delivery is now hardware-evidenced on a mainstream Moto G:
 offline ✓, Indian voices for all current + future pack languages ✓,
