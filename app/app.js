@@ -20,6 +20,7 @@
     childNameInput: $("childNameInput"), btnSaveName: $("btnSaveName"),
     statAttempts: $("statAttempts"), statCorrect: $("statCorrect"), statSkills: $("statSkills"),
     masteryList: $("masteryList"), btnReset: $("btnReset"), mascotBtn: $("mascotBtn"),
+    voiceInfo: $("voiceInfo"),
   };
 
   var current = null; // {skill, idx, tries, done}
@@ -32,17 +33,47 @@
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
   /* ---------- TTS (device voices first; graceful fallback) ---------- */
+  // Prefer an exact locale match (e.g. en-IN Indian English) over any
+  // same-language voice, so English lessons use an Indian accent when the
+  // device has one (Android Google TTS "English (India)", Microsoft
+  // Neerja/Prabhat on Windows). Falls back: en-GB -> any en -> device default.
+  function pickVoice(locale) {
+    if (!("speechSynthesis" in window)) return null;
+    var voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) return null;
+    var want = (locale || "").toLowerCase().replace("_", "-");
+    var prefix = want.split("-")[0], region = want.split("-")[1] || "";
+    var i, v, lang, name;
+    for (i = 0; i < voices.length; i++) {
+      v = voices[i];
+      if (v.lang && v.lang.toLowerCase().replace("_", "-") === want) return v;
+    }
+    if (region) {
+      for (i = 0; i < voices.length; i++) {
+        v = voices[i]; lang = (v.lang || "").toLowerCase(); name = (v.name || "").toLowerCase();
+        if (lang.indexOf(prefix) === 0 &&
+            (name.indexOf("india") >= 0 || name.indexOf("neerja") >= 0 ||
+             name.indexOf("prabhat") >= 0 || lang.split("-")[1] === region)) return v;
+      }
+    }
+    if (prefix === "en") {
+      for (i = 0; i < voices.length; i++) {
+        if ((voices[i].lang || "").toLowerCase().indexOf("en-gb") === 0) return voices[i];
+      }
+    }
+    for (i = 0; i < voices.length; i++) {
+      if ((voices[i].lang || "").toLowerCase().indexOf(prefix) === 0) return voices[i];
+    }
+    return null;
+  }
+
   function speak(text) {
     if (!text || !("speechSynthesis" in window)) return;
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
       u.lang = pack().tts; u.rate = 0.92; u.pitch = 1.05;
-      var voices = window.speechSynthesis.getVoices();
-      var v = null;
-      for (var i = 0; i < voices.length; i++) {
-        if (voices[i].lang && voices[i].lang.toLowerCase().indexOf(pack().tts.split("-")[0]) === 0) { v = voices[i]; break; }
-      }
+      var v = pickVoice(pack().tts);
       if (v) u.voice = v;
       window.speechSynthesis.speak(u);
     } catch (e) {}
@@ -121,6 +152,7 @@
     });
     els.childNameInput.value = state.childName || "";
     els.childNameInput.placeholder = u.childName + "…";
+    updateVoiceInfo();
   }
 
   function renderHome() {
@@ -296,6 +328,28 @@
       els.masteryList.appendChild(row);
     });
     els.statSkills.textContent = done + "/" + p.skills.length;
+  }
+
+  /* ---------- Voice check (parent report: which accent is playing?) ---------- */
+  function updateVoiceInfo() {
+    if (!els.voiceInfo) return;
+    var L = {
+      en: ["🔊 Voice: {v} — Indian English accent ✓",
+           "🔊 Voice: {v} — not Indian English. For Indian accent: Android Settings → Text-to-speech → Google TTS → English (India); Windows: install Microsoft Neerja / Prabhat.",
+           "🔊 No English voice on this device. For Indian accent: Android Google TTS “English (India)”, or Windows Microsoft Neerja / Prabhat."],
+      hi: ["🔊 आवाज़: {v} ✓", "🔊 आवाज़: {v}", "🔊 इस डिवाइस पर हिन्दी आवाज़ नहीं मिली — Android में Google TTS की हिन्दी आवाज़ चालू करें।"],
+      ta: ["🔊 குரல்: {v} ✓", "🔊 குரல்: {v}", "🔊 இந்தச் சாதனத்தில் தமிழ்க் குரல் இல்லை — Google TTS-இல் தமிழை இயக்கவும்."],
+      bn: ["🔊 কণ্ঠ: {v} ✓", "🔊 কণ্ঠ: {v}", "🔊 এই ডিভাইসে বাংলা কণ্ঠ নেই — Google TTS-এ বাংলা চালু করুন।"],
+      te: ["🔊 స్వరం: {v} ✓", "🔊 స్వరం: {v}", "🔊 ఈ పరికరంలో తెలుగు స్వరం లేదు — Google TTS లో తెలుగును ప్రారంభించండి."],
+      mr: ["🔊 आवाज: {v} ✓", "🔊 आवाज: {v}", "🔊 या उपकरणावर मराठी आवाज नाही — Google TTS मध्ये मराठी सुरू करा."],
+      gu: ["🔊 અવાજ: {v} ✓", "🔊 અવાજ: {v}", "🔊 આ ઉપકરણ પર ગુજરાતી અવાજ નથી — Google TTS માં ગુજરાતી સક્રિય કરો."],
+      kn: ["🔊 ಧ್ವನಿ: {v} ✓", "🔊 ಧ್ವನಿ: {v}", "🔊 ಈ ಸಾಧನದಲ್ಲಿ ಕನ್ನಡ ಧ್ವನಿ ಇಲ್ಲ — Google TTS ನಲ್ಲಿ ಕನ್ನಡ ಸಕ್ರಿಯಗೊಳಿಸಿ."]
+    }[state.lang] || ["🔊 Voice: {v}", "🔊 Voice: {v}", "🔊 No voice found for this language on this device."];
+    var v = pickVoice(pack().tts);
+    if (!v) { els.voiceInfo.textContent = L[2]; return; }
+    var indian = (v.lang || "").toLowerCase().replace("_", "-") === "en-in" ||
+      /india|neerja|prabhat/i.test(v.name || "");
+    els.voiceInfo.textContent = L[state.lang === "en" && !indian ? 1 : 0].split("{v}").join(v.name || v.lang || "");
   }
 
   /* ---------- Wire up ---------- */
