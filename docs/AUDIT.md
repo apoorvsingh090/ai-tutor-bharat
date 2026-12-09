@@ -104,6 +104,41 @@ possible on any pilot device without developer tools.
   5 trivial computations — safe on 2 GB RAM by inspection, **hardware
   confirmation still pending**.
 
+## Deep audit addendum (9 Dec 2026) — click-everything pass
+
+**Device sweep (Moto G24 Power, CDP-driven):** all 23 languages × 25 skills =
+**575 lessons opened and answered**, 0 failures, 0 console exceptions;
+per-language header/dir/skill-count assertions all passed; offline reload
+after sweep passed (23 chips / 25 skills from SW cache). First sweep attempt
+failed on test-harness infrastructure only (local static server died before
+page load — early-abort guard added; app itself unaffected).
+
+**Voice selection per language (real device, Parent Report line):**
+hi Hindi India ✓ · en English India (Indian accent) ✓ · ta Tamil India ✓ ·
+bn Bengali India ✓ · te Telugu India ✓ · mr Marathi India ✓ · gu Gujarati
+India ✓ · kn Kannada India ✓ · ur Urdu India ✓ · ml Malayalam India ✓ ·
+pa Punjabi India ✓ · or Odia India ✓ · as Assamese India ✓ · ne Nepali
+Nepal ✓ · mai Maithili India ✓ · doi Dogri India ✓ · sa Sanskrit India ✓ ·
+kok Konkani India ✓ · ks Kashmiri India ✓ · sd Sindhi India ✓ ·
+sat Santali India ✓ · brx Bodo India ✓ · mni Manipuri India ✓.
+Every pack's exact-locale Indian voice is selected and speaks.
+(Finding fixed during audit: ur/ml/pa/or/as voice-check labels initially
+fell back to English text — localized strings added, SW atb-v12.)
+
+**Headless engine harness (fake-DOM, all packs):** drove the full state
+machine — chip switching (23), home render (25 skill buttons/language),
+every lesson to completion (authored: wrong→hint→correct→next;
+generated: brute-force reveal path), Parent Report (25 mastery rows),
+child-name save, mascot/listen speech, reset-to-zero. 5,899 utterances
+recorded; every pack's exact-locale voice verified among them (en-US trap
+voice listed first). Result: **ALL PASS** (one initial harness assertion
+bug — underscore vs hyphen locale compare — corrected; engine was right).
+
+**Static validators (re-run):** content/UI/dup/range checks clean for all
+23 packs; 19,320 generated items sampled incl. independently re-derived
+maths (tables, big add/sub, perimeter/area) — 0 bad; DOM-id cross-check
+clean; SW precache complete; credential scan clean; zero external URLs.
+
 ## Still open before pilot (not defects — roadmap)
 Capacitor APK + on-device test; STT read-aloud; sync; PNG icons; native-
 speaker review of each language pack; ASER-style assessment mode.
