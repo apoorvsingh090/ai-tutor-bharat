@@ -169,18 +169,28 @@
   }
 
   /* ---------- Lesson runner ---------- */
+  function sessionItems(skill) {
+    // Procedural NCERT depth skills: generate a fresh 5-item session each time.
+    if (skill.genKey && window.DEPTH_GENS && window.DEPTH_GENS[skill.genKey]) {
+      var out = [];
+      for (var i = 0; i < 5; i++) out.push(window.DEPTH_GENS[skill.genKey](pack()));
+      return out;
+    }
+    return skill.items;
+  }
+
   function startLesson(skill) {
-    current = { skill: skill, idx: 0, tries: 0, done: false };
+    current = { skill: skill, items: sessionItems(skill), idx: 0, tries: 0, done: false };
     show("lesson");
     renderItem();
   }
 
   function renderItem() {
     if (!current) return;
-    var skill = current.skill, item = skill.items[current.idx];
+    var skill = current.skill, item = current.items[current.idx];
     var u = ui();
     current.tries = 0; current.done = false;
-    els.lessonProgress.textContent = u.itemOf + " " + (current.idx + 1) + " " + u.ofWord + " " + skill.items.length;
+    els.lessonProgress.textContent = u.itemOf + " " + (current.idx + 1) + " " + u.ofWord + " " + current.items.length;
     els.bubble.textContent = "🦉 " + skill.title;
     els.visual.textContent = item.visual || "";
     els.visual.style.display = item.visual ? "" : "none";
@@ -200,7 +210,7 @@
 
   function choose(i, btn) {
     if (!current || current.done) return;
-    var skill = current.skill, item = skill.items[current.idx], u = ui();
+    var skill = current.skill, item = current.items[current.idx], u = ui();
     var opts = els.options.children;
     if (i === item.correct) {
       current.done = true;
@@ -247,7 +257,7 @@
 
   function revealNext() {
     var u = ui(), skill = current.skill;
-    var last = current.idx >= skill.items.length - 1;
+    var last = current.idx >= current.items.length - 1;
     els.btnNext.hidden = false;
     els.btnNext.textContent = last ? "🏠 " + u.almostDone : u.next;
     els.btnNext.onclick = function () {
@@ -291,12 +301,12 @@
   /* ---------- Wire up ---------- */
   els.listenBtn.onclick = function () {
     if (!current) return;
-    var item = current.skill.items[current.idx];
+    var item = current.items[current.idx];
     speak(item.q + ". " + (ui().tapAnswer || ""));
   };
   els.mascotBtn.onclick = function () {
     if (current && !els.lesson.hidden) {
-      var item = current.skill.items[current.idx];
+      var item = current.items[current.idx];
       speak(item.q);
     } else {
       speak(pack().ui.subtitle);

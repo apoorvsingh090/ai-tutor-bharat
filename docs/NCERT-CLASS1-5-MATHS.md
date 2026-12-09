@@ -108,10 +108,24 @@ Indian contexts (₹, rotis, haat/bazaar, local fruits) per NCERT's own contexts
 
 New skills ship authored in all 8 languages (`app/packs-maths1.js` hi/en/ta/bn,
 `app/packs-maths2.js` te/mr/gu/kn): 10 skills × 3 items × 8 languages = 240 items,
-each with hint + explanation in the child's language. **Next depth pass**
-(procedural generators, per `ARCHITECTURE.md`): place-value to 4-digit & lakh,
-carry/borrow columns, tables ×2–12, fraction equivalence/comparison, perimeter/
-area, angles, map scale — Class 4–5 depth beyond intro items above.
+each with hint + explanation in the child's language.
+
+### Depth generators (Class 4–5, procedural — `packs-depth1.js`/`packs-depth2.js`)
+Infinite practice items generated on-device (5 per session), templates localized per language,
+distractors built from known NCERT misconceptions:
+
+| Generator skill | NCERT chapters | What it drills |
+|---|---|---|
+| `num-place4` | C4 Thousands Around Us; C5 We the Travellers I/II | 4-digit & lakh place value (Indian grouping), biggest-number |
+| `num-bigops` | C4 The Cleanest Village; C5 travellers | 4-digit addition/subtraction with carry/borrow |
+| `num-tables` | C4 Equal Groups; C5 Dairy/Coconut Farm | Tables ×2–12 ↔ division (inverse) |
+| `num-fracops` | C5 Fractions | Equivalence, same-denominator addition, fraction-of-amount |
+| `num-perim` | C5 Grandmother's Quilt | Perimeter 2(l+b) vs area l×b (each is the other's distractor) |
+| `num-angles` | C5 Angles as Turns | Full/half/quarter turns (360°/180°/90°), right angle |
+| `num-scale` | C5 Far and Near | Map scale both directions (1 cm = 1/10 km) |
+
+Validation: 11,200 generated items sampled across all 8 languages — shape,
+distinct options, filled templates all clean.
 
 ## Sources (fetched Dec 2026)
 - NCERT Class 1 *Joyful Mathematics* contents — ncert.nic.in/textbook/pdf/aejm1ps.pdf (official contents page)

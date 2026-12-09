@@ -27,6 +27,13 @@ A working prototype + deployment blueprint, not a demo landing page:
 | Deployment | `docs/DEPLOYMENT.md` | Sideload APK / SD-card packs / school Pi hotspot / peer sharing — no Play Store, no internet needed |
 | Roadmap | `docs/ROADMAP.md` | Path to 22 scheduled languages, state-board alignment, ASER-validated pilots |
 
+## Pitch to Government of India
+
+- **`docs/PITCH-GOI.md`** — full proposal: pilot design, phased national rollout,
+  indicative costs, NIPUN Bharat / Samagra Shiksha / DIKSHA alignment, DPDP privacy.
+- **`docs/pitch-deck.html`** — 10-minute presenter deck (open in a browser, arrow keys);
+  print to PDF for circulation.
+
 ## Quick start (no build step)
 
 ```text

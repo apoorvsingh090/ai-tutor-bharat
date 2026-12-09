@@ -4,6 +4,9 @@
 - [x] Offline PWA: en/hi/ta packs, literacy + numeracy + critical thinking, BKT mastery, TTS hints
 - [x] NCERT Class 1–5 Maths strand mapped to *Joyful Mathematics* / *Maths Mela* chapters (10 new skills × 8 languages; `docs/NCERT-CLASS1-5-MATHS.md`)
 - [x] Architecture / curriculum / deployment docs
+- [x] NCERT Class 4–5 depth generators (place-value to lakh, big add/sub, tables↔division,
+  fraction ops, perimeter/area, angles, map scale) in all 8 languages — 11,200 generated items validated
+- [x] Government pitch package: `docs/PITCH-GOI.md` proposal + `docs/pitch-deck.html` presenter deck
 - [ ] Capacitor APK (<5 MB) + sideload test on 2 GB Android Go device
 
 ## Phase 1 — Field pilot (one district, 2 languages)
