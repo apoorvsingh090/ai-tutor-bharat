@@ -21,6 +21,8 @@
     statAttempts: $("statAttempts"), statCorrect: $("statCorrect"), statSkills: $("statSkills"),
     masteryList: $("masteryList"), btnReset: $("btnReset"), mascotBtn: $("mascotBtn"),
     voiceInfo: $("voiceInfo"), themeBtn: $("themeBtn"),
+    navHome: $("navHome"), navProgress: $("navProgress"),
+    navHomeLabel: $("navHomeLabel"), navProgressLabel: $("navProgressLabel"),
   };
 
   var current = null; // {skill, idx, tries, done}
@@ -124,6 +126,12 @@
     els.home.hidden = view !== "home";
     els.lesson.hidden = view !== "lesson";
     els.progress.hidden = view !== "progress";
+    if (els.navHome && els.navProgress) {
+      els.navHome.classList.remove("active");
+      els.navProgress.classList.remove("active");
+      if (view === "home") els.navHome.classList.add("active");
+      else if (view === "progress") els.navProgress.classList.add("active");
+    }
     window.scrollTo(0, 0);
   }
 
@@ -144,6 +152,8 @@
     els.btnBack.textContent = backArrow + u.home;
     els.btnBack2.textContent = backArrow + u.home;
     els.listenBtn.textContent = "🔊 " + u.listen;
+    if (els.navHomeLabel) els.navHomeLabel.textContent = u.home;
+    if (els.navProgressLabel) els.navProgressLabel.textContent = u.progress;
 
     els.langSwitch.innerHTML = "";
     var sel = document.createElement("select");
@@ -187,7 +197,7 @@
       skills.forEach(function (skill) {
         var m = masteryOf(skill.id);
         var b = document.createElement("button");
-        b.className = "skill-btn";
+        b.className = "skill-btn dom-" + skill.domain;
         b.setAttribute("aria-label", skill.title);
         b.innerHTML = '<span class="skill-icon">' + skill.icon + "</span>" +
           '<span class="skill-name"></span>' +
@@ -425,6 +435,8 @@
   els.btnBack.onclick = function () { current = null; renderHome(); show("home"); };
   els.btnBack2.onclick = function () { renderHome(); show("home"); };
   els.btnProgress.onclick = function () { renderProgress(); show("progress"); };
+  if (els.navHome) els.navHome.onclick = function () { current = null; renderHome(); show("home"); };
+  if (els.navProgress) els.navProgress.onclick = function () { renderProgress(); show("progress"); };
   if (els.themeBtn) els.themeBtn.onclick = function () {
     state.theme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     save(); applyTheme();
