@@ -56,9 +56,10 @@ sub-skill), not a chatbot: wrong answer → smaller-step hint → retry →
 explanation, with misconception-aware distractors (e.g. perimeter answered
 with length×breadth). An LLM is used *teacher-side* (drafting content),
 never in the child's critical path — that is what makes it runnable on a
-2 GB phone. 25 skills/language today; 13 languages live (Hindi, English,
-Tamil, Bengali, Telugu, Marathi, Gujarati, Kannada, Urdu, Malayalam, Punjabi, Odia, Assamese); 22-language roadmap in
-`ROADMAP.md`.
+2 GB phone. 25 skills/language today; 23 packs live — all 22 Scheduled languages + English bridge (Hindi, English,
+Tamil, Bengali, Telugu, Marathi, Gujarati, Kannada, Urdu, Malayalam, Punjabi, Odia, Assamese,
+Nepali, Maithili, Dogri, Sanskrit, Konkani, Kashmiri, Sindhi, Santali, Bodo, Manipuri); roadmap in
+`ROADMAP.md`. Low-resource packs are drafts pending native-speaker/SCERT review before pilot use.
 
 **Form factor:** a <0.3 MB installable PWA wrapped as a ~5 MB sideloadable
 APK. Airplane-mode proof. Text-to-speech from device voices with Indian-accent

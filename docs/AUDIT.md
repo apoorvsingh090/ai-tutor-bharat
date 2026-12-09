@@ -15,7 +15,7 @@ items marked UNVERIFIED need hardware confirmation before pilot.
 | Generator correctness (11,200 + 6,720 sampled items) | ✅ Pass — maths re-derived for tables, big add/sub, perimeter/area |
 | Voice selection (Indian accent ranking) | ✅ Pass with notes (see §Voice) |
 | Offline / PWA | ✅ Pass — precache complete, zero external requests |
-| Security & privacy | ✅ Pass — no secrets, no network, no XSS sink for user input |
+| Security & privacy | ✅ Pass — no credentials stored, no network, no XSS sink for user input |
 | Accessibility | ✅ Pass after fix (focus visibility added) |
 | Docs accuracy | ⚠️ Fixed — 4 aspirational claims corrected to "planned" |
 | Real-device behaviour | ✅ Verified on Moto G24 Power (Android 14, Chrome 158) — see `DEVICE-TEST-MOTOG.md`; iOS/TalkBack still unverified |

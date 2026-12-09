@@ -69,8 +69,10 @@ wrap with Capacitor (see `docs/DEPLOYMENT.md`) → single ~4 MB APK, sideloadabl
 Tier 1 (prototype): Hindi, English, Tamil
 Tier 2 (added, prototype packs live): Bengali, Telugu, Marathi, Gujarati, Kannada
 Tier 3 (added, packs live — device voices verified on Moto G): Malayalam, Punjabi, Odia, Assamese, Urdu (RTL/Nastaliq)
-Tier 4: remaining Scheduled + tribal languages (Santali, Bodo, Maithili,
-Dogri, Kashmiri, Konkani, Manipuri, Nepali, Sanskrit) via community packs.
+Tier 4 (added, packs live — draft packs pending native-speaker/SCERT review):
+Santali (Ol Chiki), Bodo, Maithili, Dogri, Kashmiri (Perso-Arabic, RTL),
+Konkani, Manipuri (Bengali script), Nepali, Sanskrit, Sindhi.
+→ All 22 Scheduled languages + English bridge = 23 packs live.
 
 Scripts matter: Devanagari/Bengali/Tamil akshara logic differs from Latin
 phonics — packs are per-script, not transliterations. See `docs/CURRICULUM.md`.
