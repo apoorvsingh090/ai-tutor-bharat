@@ -142,7 +142,7 @@
         b.setAttribute("aria-label", skill.title);
         b.innerHTML = '<span class="skill-icon">' + skill.icon + "</span>" +
           '<span class="skill-name"></span>' +
-          '<span class="skill-age">' + skill.age + " yrs • " + levelLabel(m.p) + "</span>" +
+          '<span class="skill-age">' + (skill.cls ? skill.cls + " • " : "") + skill.age + " yrs • " + levelLabel(m.p) + "</span>" +
           '<span class="skill-stars">' + starsFor(m.p) + "</span>" +
           '<span class="skill-bar"><i style="width:' + Math.round(m.p * 100) + '%"></i></span>';
         b.querySelector(".skill-name").textContent = skill.title;

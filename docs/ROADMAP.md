@@ -2,6 +2,7 @@
 
 ## Phase 0 — Prototype (this repo, now)
 - [x] Offline PWA: en/hi/ta packs, literacy + numeracy + critical thinking, BKT mastery, TTS hints
+- [x] NCERT Class 1–5 Maths strand mapped to *Joyful Mathematics* / *Maths Mela* chapters (10 new skills × 8 languages; `docs/NCERT-CLASS1-5-MATHS.md`)
 - [x] Architecture / curriculum / deployment docs
 - [ ] Capacitor APK (<5 MB) + sideload test on 2 GB Android Go device
 

@@ -1,8 +1,10 @@
 # Curriculum — FLN first, mapped to standards
 
-Aligned to **NCF Foundational Stage (3–8 yrs)** and **NIPUN Bharat FLN**
-targets, validated against **ASER** oral-assessment levels. Three strands,
-each split into sub-skills the engine can diagnose separately.
+Aligned to **NCERT textbooks** (Class 1–2 *Joyful Mathematics*, Class 3–5
+*Maths Mela* — see `NCERT-CLASS1-5-MATHS.md` for the chapter-by-chapter map),
+**NCF Foundational Stage (3–8 yrs)**, **NIPUN Bharat FLN** targets, validated
+against **ASER** oral-assessment levels. Three strands, each split into
+sub-skills the engine can diagnose separately. **We stick to NCERT curriculum.**
 
 ## Strands & sub-skills
 

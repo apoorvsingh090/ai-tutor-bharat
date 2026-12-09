@@ -14,6 +14,9 @@ instructions yet.
 
 ## What this repo is
 
+**We stick to NCERT curriculum** — Class 1–2 *Joyful Mathematics* and
+Class 3–5 *Maths Mela* (chapter map in `docs/NCERT-CLASS1-5-MATHS.md`).
+
 A working prototype + deployment blueprint, not a demo landing page:
 
 | Piece | Where | What it proves |
