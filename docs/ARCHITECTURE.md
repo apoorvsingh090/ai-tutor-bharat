@@ -46,6 +46,8 @@ without changing pedagogy.
 | Layer | Choice | Why |
 |---|---|---|
 | App shell | Vanilla HTML/CSS/JS PWA, no framework | 0 build, ~150 KB shell, runs on WebView of Android 8+ |
+| Language selector | Native `<select>` dropdown (23 packs) | One header row; accessible, TalkBack-friendly |
+| Theme | CSS variables, `prefers-color-scheme` default + stored toggle | Dark mode with zero extra assets |
 | Native wrap | Capacitor → single APK | Sideloadable, no Play dependency, `file://` safe |
 | Storage | localStorage now; IndexedDB planned | Works offline, survives restarts, shared-device profiles |
 | Mastery | BKT-lite per sub-skill | Explainable to teachers: P(known) per skill; rises on correct answers, decays on errors |

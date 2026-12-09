@@ -78,6 +78,17 @@ re-verified on-device:
 - Low-resource wording remains **draft** pending native-speaker/SCERT review
   (rendering/voice/routing are verified; text accuracy is not)
 
+## Dropdown + dark mode spot-check (same device, 9 Dec 2026)
+Header redesigned after user feedback (23 chips took two rows):
+- Language `<select>` dropdown: 23 options verified present; switching to
+  Urdu via the dropdown sets `dir=rtl`, `lang=ur`, Urdu title — header is now
+  a single row (🦉 title · dropdown · theme button)
+- Dark mode: first load followed the phone's own dark system theme
+  (body `rgb(20,16,31)`); toggle flipped computed background to light
+  `rgb(245,243,255)` and back, `data-theme` attribute + stored preference
+  (`atb_v1.theme`) verified in both directions. Screenshots inspected —
+  one contrast bug found & fixed (ghost-button text on white in dark mode).
+
 ## Pilot-readiness update
 Android-Go-class delivery is now hardware-evidenced on a mainstream Moto G:
 offline ✓, Indian voices for all current + future pack languages ✓,

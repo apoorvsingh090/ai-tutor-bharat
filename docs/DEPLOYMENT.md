@@ -26,7 +26,7 @@ usable with zero internet at the point of use:
   over WhatsApp/Bluetooth — the way apps actually spread in small towns.
 
 ## Onboarding a pre-literate parent (2 minutes, no manual)
-1. Open app → big language buttons with **audio greeting in each language**.
+1. Open app → pick language from the header **dropdown** (native-script names; greeting spoken in it). 🌙 toggle (top-right) switches dark mode.
 2. Tap photo/emoji for child age band → tutor speaks first lesson immediately.
 3. Parent dashboard is one tap away, in the same language, icon-led.
 

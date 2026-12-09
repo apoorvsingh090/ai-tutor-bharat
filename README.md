@@ -80,6 +80,7 @@ phonics — packs are per-script, not transliterations. See `docs/CURRICULUM.md`
 ## Status
 
 Prototype v0.2 — NCERT Classes 1–5 maths (authored + procedural depth generators),
-literacy & critical-thinking packs in 8 languages, mastery tracking on-device,
-Indian-accent-aware TTS via device voices. Audited in `docs/AUDIT.md`.
+literacy & critical-thinking packs in 23 packs (all 22 Scheduled languages +
+English), mastery tracking on-device, Indian-accent-aware TTS via device
+voices, language dropdown + dark mode. Audited in `docs/AUDIT.md`.
 Next: ASER-style oral assessment mode, STT (Vosk small) for speaking practice, Capacitor APK.

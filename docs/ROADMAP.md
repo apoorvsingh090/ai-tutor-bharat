@@ -7,6 +7,7 @@
 - [x] NCERT Class 4–5 depth generators (place-value to lakh, big add/sub, tables↔division,
   fraction ops, perimeter/area, angles, map scale) in all 8 languages — 11,200 generated items validated
 - [x] Government pitch package: `docs/PITCH-GOI.md` proposal + `docs/pitch-deck.html` presenter deck
+- [x] Language dropdown (23 packs, one header row) + persistent dark mode — device-verified on Moto G24 Power
 - [ ] Capacitor APK (<5 MB) + sideload test on 2 GB Android Go device
 
 ## Phase 1 — Field pilot (one district, 2 languages)

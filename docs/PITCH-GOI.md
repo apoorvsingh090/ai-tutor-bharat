@@ -64,7 +64,8 @@ Nepali, Maithili, Dogri, Sanskrit, Konkani, Kashmiri, Sindhi, Santali, Bodo, Man
 **Form factor:** a <0.3 MB installable PWA wrapped as a ~5 MB sideloadable
 APK. Airplane-mode proof. Text-to-speech from device voices with Indian-accent
 ranking (Piper offline packs planned as fallback), large tap targets, TalkBack-friendly, reduced-motion
-safe, per-child profiles on shared devices, parent report in the parent's
+safe, one-row language dropdown (23 native-script names), persistent dark-mode
+toggle (system-preference default), per-child profiles on shared devices, parent report in the parent's
 language ("can count to 20; confuses similar-looking aksharas").
 
 ## 4. Why this architecture wins at national scale
@@ -137,6 +138,9 @@ schools seeded, not with children served** — the opposite of cloud-tutor econo
 - Runnable offline prototype in 8 languages, 25 skills/language,
   NCERT Class 1–5 maths (authored + procedural depth generators);
   generation test-suite: 11,200 generated items validated clean
+- Device-verified on Moto G24 Power (Android 14, Chrome 158): 575-lesson sweep
+  across all 23 packs, every Indian voice selected, offline reload, language
+  dropdown + dark mode — `docs/DEVICE-TEST-MOTOG.md`, `docs/AUDIT.md`
 - `docs/pitch-deck.html` — 10-minute presenter deck (open in any browser)
 - Demo: `cd app && python -m http.server 8000` — open on any phone/laptop
 
