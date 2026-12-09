@@ -69,14 +69,25 @@
 
   function speak(text) {
     if (!text || !("speechSynthesis" in window)) return;
+    var doSpeak = function () {
+      try {
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = pack().tts; u.rate = 0.92; u.pitch = 1.05;
+        var v = pickVoice(pack().tts);
+        if (v) u.voice = v;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    };
+    // Chrome/Android drops an utterance spoken immediately after cancel();
+    // only cancel when actually speaking, and give the engine a breather.
     try {
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = pack().tts; u.rate = 0.92; u.pitch = 1.05;
-      var v = pickVoice(pack().tts);
-      if (v) u.voice = v;
-      window.speechSynthesis.speak(u);
-    } catch (e) {}
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+        window.speechSynthesis.cancel();
+        setTimeout(doSpeak, 80);
+      } else {
+        doSpeak();
+      }
+    } catch (e) { doSpeak(); }
   }
   if ("speechSynthesis" in window) {
     var warm = function () { window.speechSynthesis.getVoices(); voiceReady = true; try { updateVoiceInfo(); } catch (e) {} };
@@ -385,6 +396,6 @@
 
   /* ---------- Offline: service worker (skip on file://) ---------- */
   if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
-    navigator.serviceWorker.register("sw.js").catch(function () {});
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(function () {});
   }
 })();

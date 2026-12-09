@@ -18,7 +18,7 @@ items marked UNVERIFIED need hardware confirmation before pilot.
 | Security & privacy | ✅ Pass — no secrets, no network, no XSS sink for user input |
 | Accessibility | ✅ Pass after fix (focus visibility added) |
 | Docs accuracy | ⚠️ Fixed — 4 aspirational claims corrected to "planned" |
-| Real-device behaviour | ⏳ UNVERIFIED — needs Android Go + iOS hardware pass |
+| Real-device behaviour | ✅ Verified on Moto G24 Power (Android 14, Chrome 158) — see `DEVICE-TEST-MOTOG.md`; iOS/TalkBack still unverified |
 
 ## Voice audit (deep dive)
 
@@ -43,6 +43,11 @@ possible on any pilot device without developer tools.
 **Platform expectations (UNVERIFIED on hardware):**
 - Android (target): Google Speech Services usually ships `en-IN` + major
   Indic voices — expected to hit tier 1. OEM variations possible.
+  **VERIFIED on Moto G24 Power (Android 14):** 89 local voices incl. exact
+  matches for all 8 pack locales (and all 22 Scheduled languages);
+  `en-IN` selected by the app and speaking confirmed. Device testing also
+  exposed (and we fixed) a Chrome cancel()-then-speak drop and a
+  celebration-overlay CSS bug — details in `DEVICE-TEST-MOTOG.md`.
 - Windows/Edge: Neerja/Prabhat are downloadable OS voices; Chrome inherits
   OS voice list. If not installed, tier 3 (GB) applies and the warning shows.
 - iOS Safari: `speechSynthesis` voice inventory differs and Indic voices may

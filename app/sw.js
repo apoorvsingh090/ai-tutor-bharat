@@ -1,5 +1,5 @@
 /* AI Tutor Bharat — offline cache. Bump CACHE when shell files change. */
-var CACHE = "atb-v6";
+var CACHE = "atb-v8";
 var FILES = ["./", "index.html", "style.css", "app.js", "content.js", "packs-tier2.js", "packs-maths1.js", "packs-maths2.js", "packs-depth1.js", "packs-depth2.js", "manifest.json", "icon.svg"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
