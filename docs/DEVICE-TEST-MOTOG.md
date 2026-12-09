@@ -58,6 +58,15 @@ visual checks → genuine `adb shell input tap` touches for gesture tests.
   (process lifecycle); production serving (GitHub Pages / Capacitor) is
   unaffected. Final verification used a persistent background server.
 
+## Tier-3 spot-check (same device, 9 Dec 2026)
+Urdu (RTL/Nastaliq) added after the first pass; re-verified on-device:
+- 13 language chips render (incl. اردو، മലയാളം, ਪੰਜਾਬੀ, ଓଡ଼ିଆ, অসমীয়া); Urdu chip selectable
+- `document.dir === "rtl"`, `lang="ur"`; header, hero, skill cards, lesson all
+  mirror correctly (screenshots inspected); Nastaliq text crisp, no tofu
+- Parent Report voice line: **Urdu India** (`ur_IN`) selected — exact-locale tier
+- Lesson: حروف پہچانو opens, big ب visual, options ب/ت/ث tap targets correct
+- Fixes from screenshots: RTL back-arrow direction (→) and bidi-safe age ranges (LRM marks)
+
 ## Pilot-readiness update
 Android-Go-class delivery is now hardware-evidenced on a mainstream Moto G:
 offline ✓, Indian voices for all current + future pack languages ✓,

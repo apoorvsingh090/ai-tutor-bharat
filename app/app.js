@@ -140,8 +140,9 @@
     els.childNameLabel.textContent = u.childName;
     els.btnSaveName.textContent = u.save;
     els.btnReset.textContent = u.reset;
-    els.btnBack.textContent = "← " + u.home;
-    els.btnBack2.textContent = "← " + u.home;
+    var backArrow = p.dir === "rtl" ? "→ " : "← ";
+    els.btnBack.textContent = backArrow + u.home;
+    els.btnBack2.textContent = backArrow + u.home;
     els.listenBtn.textContent = "🔊 " + u.listen;
 
     els.langSwitch.innerHTML = "";
@@ -186,7 +187,7 @@
         b.setAttribute("aria-label", skill.title);
         b.innerHTML = '<span class="skill-icon">' + skill.icon + "</span>" +
           '<span class="skill-name"></span>' +
-          '<span class="skill-age">' + (skill.cls ? skill.cls + " • " : "") + skill.age + " yrs • " + levelLabel(m.p) + "</span>" +
+          '<span class="skill-age">' + "‎" + (skill.cls ? skill.cls + " • " : "") + skill.age + " yrs • " + levelLabel(m.p) + "‎" + "</span>" +
           '<span class="skill-stars">' + starsFor(m.p) + "</span>" +
           '<span class="skill-bar"><i style="width:' + Math.round(m.p * 100) + '%"></i></span>';
         b.querySelector(".skill-name").textContent = skill.title;
