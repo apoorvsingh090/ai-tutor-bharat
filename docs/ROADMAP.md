@@ -16,6 +16,7 @@
 
 ## Phase 2 — Scale languages & depth
 - [x] Tier-2 packs (bn/te/mr/gu/kn) authored as prototype packs in `app/packs-tier2.js`; native-script akshara logic per pack
+- [x] Tier-3 packs (ur RTL Nastaliq/ml/pa/or/as) with base + NCERT maths + depth parity — 13 languages live, device voices verified for all on Moto G24 Power
 - [ ] State-textbook akshara ordering per state board (UP/CBSE/State) with local review
 - STT read-aloud (Vosk small) for Hindi/English/Tamil; Piper voices where device TTS is poor
 - Class 3–5 bridge: word problems (₹ contexts), story comprehension dialogue, English-as-bridge strand

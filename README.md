@@ -68,7 +68,7 @@ wrap with Capacitor (see `docs/DEPLOYMENT.md`) → single ~4 MB APK, sideloadabl
 
 Tier 1 (prototype): Hindi, English, Tamil
 Tier 2 (added, prototype packs live): Bengali, Telugu, Marathi, Gujarati, Kannada
-Tier 3: Malayalam, Punjabi, Odia, Assamese, Urdu
+Tier 3 (added, packs live — device voices verified on Moto G): Malayalam, Punjabi, Odia, Assamese, Urdu (RTL/Nastaliq)
 Tier 4: remaining Scheduled + tribal languages (Santali, Bodo, Maithili,
 Dogri, Kashmiri, Konkani, Manipuri, Nepali, Sanskrit) via community packs.
 

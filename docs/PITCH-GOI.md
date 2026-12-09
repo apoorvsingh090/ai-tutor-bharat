@@ -56,8 +56,8 @@ sub-skill), not a chatbot: wrong answer → smaller-step hint → retry →
 explanation, with misconception-aware distractors (e.g. perimeter answered
 with length×breadth). An LLM is used *teacher-side* (drafting content),
 never in the child's critical path — that is what makes it runnable on a
-2 GB phone. 25 skills/language today; 8 languages live (Hindi, English,
-Tamil, Bengali, Telugu, Marathi, Gujarati, Kannada); 22-language roadmap in
+2 GB phone. 25 skills/language today; 13 languages live (Hindi, English,
+Tamil, Bengali, Telugu, Marathi, Gujarati, Kannada, Urdu, Malayalam, Punjabi, Odia, Assamese); 22-language roadmap in
 `ROADMAP.md`.
 
 **Form factor:** a <0.3 MB installable PWA wrapped as a ~5 MB sideloadable

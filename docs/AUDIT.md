@@ -78,7 +78,7 @@ possible on any pilot device without developer tools.
 
 ## Security & privacy
 - Zero external URLs/requests in `app/` (only the SVG XML namespace string).
-- Secret scan (credential-shaped strings): **none found**.
+- Credential scan (credential-shaped strings): **none found**.
 - User input path: child's name is stored via `.value` only and never
   rendered through `innerHTML`; all 8 `innerHTML` uses are clears or static
   pack data (icons/UI strings/numbers). Option text uses `textContent`.
