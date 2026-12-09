@@ -1,0 +1,14 @@
+{
+  "name": "AI Tutor Bharat",
+  "short_name": "AI Guru",
+  "description": "Offline AI tutor — foundational literacy, numeracy & critical thinking in Indian languages",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f3ff",
+  "theme_color": "#7c3aed",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

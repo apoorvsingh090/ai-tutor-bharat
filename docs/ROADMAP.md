@@ -1,0 +1,27 @@
+# Roadmap
+
+## Phase 0 — Prototype (this repo, now)
+- [x] Offline PWA: en/hi/ta packs, literacy + numeracy + critical thinking, BKT mastery, TTS hints
+- [x] Architecture / curriculum / deployment docs
+- [ ] Capacitor APK (<5 MB) + sideload test on 2 GB Android Go device
+
+## Phase 1 — Field pilot (one district, 2 languages)
+- Hindi belt + Tamil Nadu blocks; 500 children, ASER-style baseline/endline oral assessment
+- Teacher dashboard on school Pi hotspot; parent feedback in home language
+- Success = measurable movement in ASER buckets (letters→words, counting→sums), not downloads
+
+## Phase 2 — Scale languages & depth
+- [x] Tier-2 packs (bn/te/mr/gu/kn) authored as prototype packs in `app/packs-tier2.js`; native-script akshara logic per pack
+- [ ] State-textbook akshara ordering per state board (UP/CBSE/State) with local review
+- STT read-aloud (Vosk small) for Hindi/English/Tamil; Piper voices where device TTS is poor
+- Class 3–5 bridge: word problems (₹ contexts), story comprehension dialogue, English-as-bridge strand
+
+## Phase 3 — System integrations
+- NIPUN/FLN dashboards for blocks (aggregate only, consent-gated)
+- Board alignment packs (UP/CBSE/State) for Classes 1–5 textbooks
+- Tribal-language community packs (Santali, Bodo, Gondi…) with local NGO authorship — audio-first
+
+## Open decisions (need owner input)
+1. First pilot state/language pair beyond Hindi?
+2. NGO/school partner for field testing, or direct-to-parent first?
+3. Name & mascot (currently generic "Guru" owl) — needs a memorable, pan-Indian brand.

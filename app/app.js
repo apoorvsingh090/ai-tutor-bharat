@@ -1,0 +1,325 @@
+/* AI Tutor Bharat — offline adaptive tutor engine.
+   BKT-lite mastery per skill + Socratic hint chains from content packs.
+   No network, no framework. Works on Android Go (2 GB RAM). */
+(function () {
+  "use strict";
+  var KEY = "atb_v1";
+  var state = load() || { lang: "hi", childName: "", mastery: {}, totals: { att: 0, ok: 0 } };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {
+    title: $("appTitle"), subtitle: $("appSubtitle"), langSwitch: $("langSwitch"),
+    home: $("view-home"), lesson: $("view-lesson"), progress: $("view-progress"),
+    heroQuote: $("heroQuote"), btnProgress: $("btnProgress"), chooseTitle: $("chooseSkillTitle"),
+    skillGroups: $("skillGroups"), offlineNote: $("offlineNote"),
+    btnBack: $("btnBack"), btnBack2: $("btnBack2"), lessonProgress: $("lessonProgress"),
+    bubble: $("bubbleText"), visual: $("visualBox"), question: $("questionText"),
+    listenBtn: $("listenBtn"), options: $("optionsBox"), feedback: $("feedbackBox"),
+    btnNext: $("btnNext"), tutorCard: $("tutorCard"), celebrate: $("celebrate"),
+    progressTitle: $("progressTitle"), childNameLabel: $("childNameLabel"),
+    childNameInput: $("childNameInput"), btnSaveName: $("btnSaveName"),
+    statAttempts: $("statAttempts"), statCorrect: $("statCorrect"), statSkills: $("statSkills"),
+    masteryList: $("masteryList"), btnReset: $("btnReset"), mascotBtn: $("mascotBtn"),
+  };
+
+  var current = null; // {skill, idx, tries, done}
+  var voiceReady = false;
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function pack() { return window.PACKS[state.lang] || window.PACKS.hi; }
+  function ui() { return pack().ui; }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  /* ---------- TTS (device voices first; graceful fallback) ---------- */
+  function speak(text) {
+    if (!text || !("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = pack().tts; u.rate = 0.92; u.pitch = 1.05;
+      var voices = window.speechSynthesis.getVoices();
+      var v = null;
+      for (var i = 0; i < voices.length; i++) {
+        if (voices[i].lang && voices[i].lang.toLowerCase().indexOf(pack().tts.split("-")[0]) === 0) { v = voices[i]; break; }
+      }
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  if ("speechSynthesis" in window) {
+    var warm = function () { window.speechSynthesis.getVoices(); voiceReady = true; };
+    warm(); window.speechSynthesis.onvoiceschanged = warm;
+  }
+
+  /* ---------- Mastery (BKT-lite) ---------- */
+  function masteryOf(skillId) {
+    if (!state.mastery[skillId]) state.mastery[skillId] = { p: 0, att: 0, ok: 0 };
+    return state.mastery[skillId];
+  }
+  function record(skillId, correct) {
+    var m = masteryOf(skillId);
+    m.att++; state.totals.att++;
+    if (correct) { m.ok++; state.totals.ok++; m.p = m.p + (1 - m.p) * 0.35; }
+    else { m.p = Math.max(0.02, m.p * 0.55); }
+    if (m.p > 0.99) m.p = 0.99;
+    save();
+  }
+  function levelLabel(p) {
+    if (p >= 0.75) return ui().mastered;
+    if (p >= 0.3) return ui().learning;
+    return ui().started;
+  }
+  function starsFor(p) {
+    if (p >= 0.75) return "★★★";
+    if (p >= 0.45) return "★★☆";
+    if (p >= 0.15) return "★☆☆☆".slice(0, 3);
+    return "☆☆☆";
+  }
+
+  /* ---------- Views ---------- */
+  function show(view) {
+    els.home.hidden = view !== "home";
+    els.lesson.hidden = view !== "lesson";
+    els.progress.hidden = view !== "progress";
+    window.scrollTo(0, 0);
+  }
+
+  function renderChrome() {
+    var p = pack(), u = ui();
+    document.documentElement.lang = state.lang;
+    els.title.textContent = u.title;
+    els.subtitle.textContent = u.subtitle;
+    els.btnProgress.textContent = "📊 " + u.progress;
+    els.chooseTitle.textContent = u.chooseSkill;
+    els.offlineNote.textContent = u.offlineNote;
+    els.progressTitle.textContent = "📊 " + u.progress;
+    els.childNameLabel.textContent = u.childName;
+    els.btnSaveName.textContent = u.save;
+    els.btnReset.textContent = u.reset;
+    els.btnBack.textContent = "← " + u.home;
+    els.btnBack2.textContent = "← " + u.home;
+    els.listenBtn.textContent = "🔊 " + u.listen;
+
+    els.langSwitch.innerHTML = "";
+    Object.keys(window.PACKS).forEach(function (code) {
+      var pk = window.PACKS[code];
+      var b = document.createElement("button");
+      b.className = "lang-chip";
+      b.textContent = pk.name;
+      b.setAttribute("aria-pressed", state.lang === code ? "true" : "false");
+      b.onclick = function () {
+        state.lang = code; save();
+        current = null;
+        renderChrome(); renderHome(); show("home");
+        speak(pk.ui.retell || pk.ui.subtitle);
+      };
+      els.langSwitch.appendChild(b);
+    });
+    document.querySelectorAll("[data-k]").forEach(function (el) {
+      el.textContent = u[el.getAttribute("data-k")] || "";
+    });
+    els.childNameInput.value = state.childName || "";
+    els.childNameInput.placeholder = u.childName + "…";
+  }
+
+  function renderHome() {
+    var p = pack(), u = ui();
+    els.heroQuote.textContent = "🦉 “" + heroLine() + "”";
+    els.skillGroups.innerHTML = "";
+    ["literacy", "numeracy", "thinking"].forEach(function (domain) {
+      var skills = p.skills.filter(function (s) { return s.domain === domain; });
+      if (!skills.length) return;
+      var h = document.createElement("h3");
+      h.className = "domain-title"; h.textContent = p.domains[domain];
+      els.skillGroups.appendChild(h);
+      var grid = document.createElement("div");
+      grid.className = "skill-grid";
+      skills.forEach(function (skill) {
+        var m = masteryOf(skill.id);
+        var b = document.createElement("button");
+        b.className = "skill-btn";
+        b.setAttribute("aria-label", skill.title);
+        b.innerHTML = '<span class="skill-icon">' + skill.icon + "</span>" +
+          '<span class="skill-name"></span>' +
+          '<span class="skill-age">' + skill.age + " yrs • " + levelLabel(m.p) + "</span>" +
+          '<span class="skill-stars">' + starsFor(m.p) + "</span>" +
+          '<span class="skill-bar"><i style="width:' + Math.round(m.p * 100) + '%"></i></span>';
+        b.querySelector(".skill-name").textContent = skill.title;
+        b.onclick = function () { startLesson(skill); };
+        grid.appendChild(b);
+      });
+      els.skillGroups.appendChild(grid);
+    });
+  }
+
+  function heroLine() {
+    var n = state.totals.ok;
+    var L = {
+      hi: ["चलिए, आज खेल-खेल में सीखें!", "बहुत बढ़िया शुरुआत! आज फिर खेलें?", "वाह! तुम तो गुरु के सितारे बन रहे हो ⭐"],
+      en: ["Come, let's learn while we play today!", "Great start! Shall we play again?", "Wow! You are becoming a Guru Star ⭐"],
+      ta: ["வா, இன்று விளையாடிக் கற்கலாம்!", "நல்ல தொடக்கம்! இன்றும் விளையாடலாமா?", "வாவ்! நீ குரு நட்சத்திரமாகிறாய் ⭐"],
+      bn: ["চলো, আজ খেলার ছলে শিখি!", "দারুণ শুরু! আবার খেলবে?", "বাহ! তুমি গুরু তারকা হয়ে উঠছো ⭐"],
+      te: ["రండి, ఈరోజు ఆడుతూ నేర్చుకుందాం!", "మంచి ప్రారంభం! మళ్లీ ఆడుదామా?", "వావ్! నువ్వు గురు తారవుతున్నావు ⭐"],
+      mr: ["चला, आज खेळता खेळता शिकूया!", "छान सुरुवात! पुन्हा खेळूया?", "वाह! तुम्ही गुरु तारा बनत आहात ⭐"],
+      gu: ["ચાલો, આજે રમતાં રમતાં શીખીએ!", "સરસ શરૂઆત! ફરી રમીએ?", "વાહ! તમે ગુરુ સ્ટાર બની રહ્યા છો ⭐"],
+      kn: ["ಬಾ, ಇಂದು ಆಡುತ್ತಾ ಕಲಿಯೋಣ!", "ಒಳ್ಳೆಯ ಆರಂಭ! ಮತ್ತೆ ಆಡೋಣವೇ?", "ವಾವ್! ನೀನು ಗುರು ನಕ್ಷತ್ರವಾಗುತ್ತಿದ್ದೀಯ ⭐"]
+    }[state.lang] || ["Come, let's learn while we play today!", "Great start! Shall we play again?", "Wow! You are becoming a Guru Star ⭐"];
+    return n === 0 ? L[0] : (n < 5 ? L[1] : L[2]);
+  }
+
+  /* ---------- Lesson runner ---------- */
+  function startLesson(skill) {
+    current = { skill: skill, idx: 0, tries: 0, done: false };
+    show("lesson");
+    renderItem();
+  }
+
+  function renderItem() {
+    if (!current) return;
+    var skill = current.skill, item = skill.items[current.idx];
+    var u = ui();
+    current.tries = 0; current.done = false;
+    els.lessonProgress.textContent = u.itemOf + " " + (current.idx + 1) + " " + u.ofWord + " " + skill.items.length;
+    els.bubble.textContent = "🦉 " + skill.title;
+    els.visual.textContent = item.visual || "";
+    els.visual.style.display = item.visual ? "" : "none";
+    els.question.textContent = item.q;
+    els.feedback.hidden = true; els.feedback.innerHTML = "";
+    els.btnNext.hidden = true;
+    els.options.innerHTML = "";
+    item.options.forEach(function (opt, i) {
+      var b = document.createElement("button");
+      b.className = "opt"; b.textContent = opt;
+      b.onclick = function () { choose(i, b); };
+      els.options.appendChild(b);
+    });
+    // Speak the question (voice-first for pre-readers).
+    setTimeout(function () { speak(item.q); }, 250);
+  }
+
+  function choose(i, btn) {
+    if (!current || current.done) return;
+    var skill = current.skill, item = skill.items[current.idx], u = ui();
+    var opts = els.options.children;
+    if (i === item.correct) {
+      current.done = true;
+      record(skill.id, current.tries === 0);
+      for (var k = 0; k < opts.length; k++) {
+        opts[k].disabled = true;
+        if (k === item.correct) opts[k].classList.add("right");
+        else opts[k].classList.add("dim");
+      }
+      var praise = pick(u.praise);
+      showFeedback("good", praise, u.whyLabel + ": " + item.why);
+      speak(praise + " " + item.why);
+      celebrate();
+      revealNext();
+    } else {
+      current.tries++;
+      btn.classList.add("wrong"); btn.disabled = true;
+      record(skill.id, false);
+      if (current.tries === 1) {
+        showFeedback("hint", u.encourage, u.hintLabel + ": " + item.hint);
+        speak(u.encourage + " " + item.hint);
+      } else {
+        current.done = true;
+        for (var j = 0; j < opts.length; j++) {
+          opts[j].disabled = true;
+          if (j === item.correct) opts[j].classList.add("right");
+          else opts[j].classList.add("dim");
+        }
+        showFeedback("good", u.whyLabel + " 💡", item.why);
+        speak(item.why);
+        revealNext();
+      }
+    }
+  }
+
+  function showFeedback(kind, lead, body) {
+    els.feedback.className = "feedback " + kind;
+    els.feedback.innerHTML = "";
+    var s = document.createElement("span"); s.className = "fb-label"; s.textContent = lead;
+    var t = document.createElement("span"); t.textContent = body;
+    els.feedback.appendChild(s); els.feedback.appendChild(t);
+    els.feedback.hidden = false;
+  }
+
+  function revealNext() {
+    var u = ui(), skill = current.skill;
+    var last = current.idx >= skill.items.length - 1;
+    els.btnNext.hidden = false;
+    els.btnNext.textContent = last ? "🏠 " + u.almostDone : u.next;
+    els.btnNext.onclick = function () {
+      if (last) {
+        current = null; renderHome(); show("home");
+        speak(u.almostDone);
+      } else {
+        current.idx++; renderItem();
+      }
+    };
+  }
+
+  function celebrate() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    els.celebrate.hidden = false;
+    setTimeout(function () { els.celebrate.hidden = true; }, 900);
+  }
+
+  /* ---------- Progress / parent report ---------- */
+  function renderProgress() {
+    var p = pack(), u = ui();
+    els.statAttempts.textContent = state.totals.att;
+    els.statCorrect.textContent = state.totals.ok;
+    var done = 0;
+    els.masteryList.innerHTML = "";
+    p.skills.forEach(function (skill) {
+      var m = masteryOf(skill.id);
+      if (m.p >= 0.75) done++;
+      var row = document.createElement("div");
+      row.className = "mastery-row";
+      row.innerHTML = '<span class="m-icon">' + skill.icon + "</span>" +
+        '<div class="m-main"><div class="m-name"></div>' +
+        '<div class="m-bar"><i style="width:' + Math.round(m.p * 100) + '%"></i></div></div>' +
+        '<span class="m-tag">' + levelLabel(m.p) + " • ★ " + m.ok + "/" + m.att + "</span>";
+      row.querySelector(".m-name").textContent = skill.title;
+      els.masteryList.appendChild(row);
+    });
+    els.statSkills.textContent = done + "/" + p.skills.length;
+  }
+
+  /* ---------- Wire up ---------- */
+  els.listenBtn.onclick = function () {
+    if (!current) return;
+    var item = current.skill.items[current.idx];
+    speak(item.q + ". " + (ui().tapAnswer || ""));
+  };
+  els.mascotBtn.onclick = function () {
+    if (current && !els.lesson.hidden) {
+      var item = current.skill.items[current.idx];
+      speak(item.q);
+    } else {
+      speak(pack().ui.subtitle);
+    }
+  };
+  els.btnBack.onclick = function () { current = null; renderHome(); show("home"); };
+  els.btnBack2.onclick = function () { renderHome(); show("home"); };
+  els.btnProgress.onclick = function () { renderProgress(); show("progress"); };
+  els.btnSaveName.onclick = function () {
+    state.childName = els.childNameInput.value.trim().slice(0, 24);
+    save();
+  };
+  els.btnReset.onclick = function () {
+    if (window.confirm(pack().ui.reset + "?")) {
+      state.mastery = {}; state.totals = { att: 0, ok: 0 }; save();
+      renderProgress(); renderHome();
+    }
+  };
+
+  renderChrome(); renderHome(); show("home");
+
+  /* ---------- Offline: service worker (skip on file://) ---------- */
+  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
+})();

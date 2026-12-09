@@ -1,0 +1,11 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local dev / build artifacts
+node_modules/
+dist/
+*.log
+__pycache__/

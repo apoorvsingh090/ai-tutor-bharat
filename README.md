@@ -1,0 +1,71 @@
+# AI Tutor Bharat — Offline-first AI tutor for every Indian child
+
+Deploy AI tutors on cheap smartphones and offline apps in every major Indian
+language. Focus first on **foundational literacy, numeracy and critical
+thinking for all kids** (ages 3–10, Classes 1–5 / NEP Foundational Stage).
+
+## The problem in one line
+
+250M+ Indian children, most in homes with a ₹6k–₹9k Android Go phone (2 GB RAM,
+patchy 2G/4G, shared device, <1 GB free storage) and a home language that is
+not English or Hindi. The tutor must live **fully offline on that phone**,
+speak the child's language, and teach a pre-reader who cannot type or read
+instructions yet.
+
+## What this repo is
+
+A working prototype + deployment blueprint, not a demo landing page:
+
+| Piece | Where | What it proves |
+|---|---|---|
+| Offline PWA prototype | `app/` | Runs offline on Android Go, installable, <2 MB, voice-first, Hindi/English/Tamil packs, adaptive mastery |
+| Curriculum map | `docs/CURRICULUM.md` | Every lesson mapped to NCF-FS / FLN targets & ASER levels |
+| Architecture | `docs/ARCHITECTURE.md` | Why no on-device LLM on 2 GB phones; hybrid offline engine + optional online distillation |
+| Deployment | `docs/DEPLOYMENT.md` | Sideload APK / SD-card packs / school Pi hotspot / peer sharing — no Play Store, no internet needed |
+| Roadmap | `docs/ROADMAP.md` | Path to 22 scheduled languages, state-board alignment, ASER-validated pilots |
+
+## Quick start (no build step)
+
+```text
+cd app
+python -m http.server 8000
+# open http://localhost:8000 on phone/laptop
+```
+
+Or just open `app/index.html` in Chrome — it works from `file://` too.
+Install: Chrome menu → "Add to Home screen" (PWA). For Android Go distribution
+wrap with Capacitor (see `docs/DEPLOYMENT.md`) → single ~4 MB APK, sideloadable.
+
+## Design principles (non-negotiable)
+
+1. **Offline-first, voice-first.** No internet, no typing, no reading needed
+   to start. Tap + listen. Text is a layer on top of audio, never a gate.
+2. **Home language first, English as a bridge.** Child thinks in Tamil/Telugu/
+   Bengali… — tutor's inner voice speaks that language; English vocabulary is
+   introduced as a *second* layer inside the same lesson, per NEP three-language logic.
+3. **Cheap-phone budget.** ≤30 MB app+active pack, ≤150 MB total, runs on
+   2 GB RAM / Android 8+, 720p, battery-light. Zero heavy frameworks.
+4. **Socratic, not answer-machine.** Wrong answer → hint → smaller step →
+   retry. The "AI" is a mastery engine (BKT) that diagnoses *which* sub-skill
+   failed, not a chatbot that blurts answers.
+5. **Parent/teacher legible.** One progress screen in the parent's language:
+   "can count to 20, struggles with letters that look alike" — no jargon.
+6. **Gender- and disability-aware.** Large targets, colour never the only
+   signal, reduced motion, works with TalkBack, shared-device profiles per child.
+
+## Languages (rollout order)
+
+Tier 1 (prototype): Hindi, English, Tamil
+Tier 2 (added, prototype packs live): Bengali, Telugu, Marathi, Gujarati, Kannada
+Tier 3: Malayalam, Punjabi, Odia, Assamese, Urdu
+Tier 4: remaining Scheduled + tribal languages (Santali, Bodo, Maithili,
+Dogri, Kashmiri, Konkani, Manipuri, Nepali, Sanskrit) via community packs.
+
+Scripts matter: Devanagari/Bengali/Tamil akshara logic differs from Latin
+phonics — packs are per-script, not transliterations. See `docs/CURRICULUM.md`.
+
+## Status
+
+Prototype v0.1 — literacy / numeracy / critical-thinking packs for ages 3–8,
+mastery tracking on-device, TTS via device voices. Next: ASER-style oral
+assessment mode, STT (Vosk small) for speaking practice, Capacitor APK.
